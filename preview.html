@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neovide Cursor · 本地预览</title>
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Neovide Cursor</h1>
+      <button id="reset">恢复默认值</button>
+      <button id="theme">浅色</button>
+      <button id="play">重播拖尾</button>
+    </header>
+    <p>点击代码区的不同位置，或用方向键移动光标。按住 Shift 可跳得更远。</p>
+    <p id="reduced">系统已启用减少动态效果，预览会保留静态光标。</p>
+    <form id="controls" aria-label="拖尾设置" autocomplete="off">
+      <div class="choices">
+        <label>动效预设
+          <select id="preset" name="preset">
+            <option value="light">轻盈</option>
+            <option value="standard" selected>标准</option>
+            <option value="smooth">丝滑</option>
+            <option value="intense">强烈</option>
+            <option value="custom">自定义</option>
+          </select>
+        </label>
+        <label>拖尾颜色<input id="color" name="trail" type="color" value="#ffc0cb"></label>
+        <label><input name="glowEnabled" type="checkbox" checked>启用辉光</label>
+        <label class="slider" id="glow-row">辉光强度
+          <input name="glow" type="range" min="0" max="1" step="0.05" value="0.5">
+          <output>0.50</output>
+        </label>
+      </div>
+      <div id="custom" hidden>
+        <label class="slider">拖尾拉伸程度
+          <input name="stretch" type="range" min="1" max="2.4" step="0.1" value="1.6">
+          <output>1.6×</output>
+        </label>
+        <label class="slider">跳转动画时长
+          <input name="jumpMs" type="range" min="80" max="200" step="5" value="125">
+          <output>125 ms</output>
+        </label>
+        <label class="slider">打字动画时长
+          <input name="typingMs" type="range" min="40" max="100" step="5" value="50">
+          <output>50 ms</output>
+        </label>
+        <label class="slider">光标前端响应时间
+          <input name="leadingMs" type="range" min="8" max="32" step="1" value="20">
+          <output>20 ms</output>
+        </label>
+      </div>
+    </form>
+    <section>
+      <div id="stage" tabindex="0" aria-label="光标预览区域">
+        <code><b>const</b> ink = <i id="ink">"#FFC0CB"</i>;</code>
+        <code> </code>
+        <code><b>function</b> <em>spring</em>(elapsed, duration) {</code>
+        <code>  <b>const</b> t = <i>4</i> * elapsed / duration;</code>
+        <code>  <b>return</b> (<i>1</i> + t) * Math.<em>exp</em>(-t);</code>
+        <code>}</code>
+        <code> </code>
+        <code><b>const</b> head = <em>spring</em>(time, <i id="head">20</i>);</code>
+        <code><b>const</b> tail = <em>spring</em>(time, <i id="tail">200</i>);</code>
+        <canvas aria-hidden="true"></canvas>
+        <div id="native" aria-hidden="true"></div>
+      </div>
+      <footer>本页仅供预览。要保存个人偏好，请在 OpenIDEA 的「设置 → 插件 → Neovide Cursor」中应用设置。</footer>
+    </section>
+  </main>
+  <script src="web/settings.js"></script>
+  <script src="web/trail.js"></script>
+  <script src="web/painter.js"></script>
+  <script src="preview-controls.js"></script>
+  <script src="preview.js"></script>
+  <script src="web/neovide-cursor.js"></script>
+</body>
+</html>

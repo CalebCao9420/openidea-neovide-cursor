@@ -1,0 +1,78 @@
+{
+  "properties": {
+    "preset": {
+      "group": "Motion",
+      "type": "string",
+      "title": "Motion preset",
+      "description": "Choose Custom to adjust the four motion controls. Switching presets keeps your custom values.",
+      "presentation": "select",
+      "enum": ["light", "standard", "smooth", "intense", "custom"],
+      "enumOptions": [
+        { "value": "light", "label": "Light", "description": "A short trail that settles quickly." },
+        { "value": "standard", "label": "Standard", "description": "The original Neovide Cursor motion." },
+        { "value": "smooth", "label": "Smooth", "description": "A softer start and a longer glide." },
+        { "value": "intense", "label": "Intense", "description": "A fast leading edge with a long, distinct trail." },
+        { "value": "custom", "label": "Custom", "description": "Use your own stretch and timing values." }
+      ],
+      "default": "standard"
+    },
+    "stretch": {
+      "group": "Motion",
+      "type": "number",
+      "title": "Trail stretch (×)",
+      "description": "Higher values make the back of the caret linger longer.",
+      "presentation": "slider",
+      "minimum": 1, "maximum": 2.4, "step": 0.1, "default": 1.6,
+      "when": { "key": "preset", "equals": "custom" }
+    },
+    "jumpMs": {
+      "group": "Motion",
+      "type": "integer",
+      "title": "Jump duration (ms)",
+      "description": "Base duration for clicks, line changes and long jumps.",
+      "presentation": "slider",
+      "minimum": 80, "maximum": 200, "step": 5, "default": 125,
+      "when": { "key": "preset", "equals": "custom" }
+    },
+    "typingMs": {
+      "group": "Motion",
+      "type": "integer",
+      "title": "Typing duration (ms)",
+      "description": "Base duration for short movements on the same line.",
+      "presentation": "slider",
+      "minimum": 40, "maximum": 100, "step": 5, "default": 50,
+      "when": { "key": "preset", "equals": "custom" }
+    },
+    "leadingMs": {
+      "group": "Motion",
+      "type": "integer",
+      "title": "Leading edge response (ms)",
+      "description": "Lower values move the front of the caret to its new position faster.",
+      "presentation": "slider",
+      "minimum": 8, "maximum": 32, "step": 1, "default": 20,
+      "when": { "key": "preset", "equals": "custom" }
+    },
+    "trail": {
+      "group": "Appearance",
+      "type": "string",
+      "presentation": "color",
+      "title": "Trail color",
+      "description": "Color of the moving caret and its glow. The native caret keeps its original color.",
+      "default": "#FFC0CB"
+    },
+    "glowEnabled": {
+      "group": "Appearance",
+      "type": "boolean",
+      "title": "Enable glow",
+      "default": true
+    },
+    "glow": {
+      "group": "Appearance",
+      "type": "number",
+      "title": "Glow intensity",
+      "presentation": "slider",
+      "minimum": 0, "maximum": 1, "step": 0.05, "default": 0.5,
+      "when": { "key": "glowEnabled", "equals": true }
+    }
+  }
+}

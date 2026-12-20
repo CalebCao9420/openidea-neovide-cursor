@@ -1,0 +1,65 @@
+# Neovide Cursor
+
+[English](README.md) · [更新记录](CHANGELOG.md) · [Apache-2.0 许可证](LICENSE)
+
+一款为 [OpenIDEA](https://github.com/l0ng-ai/openidea) 设计的光标拖尾插件，灵感来自 [Neovide](https://neovide.dev/)。跳转时，整根光标沿移动方向拉伸，随后收拢到落点。停下后，编辑器恢复原生光标的颜色和闪烁方式。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/islands-light.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/islands-dark.png">
+  <img src="docs/demo.gif" alt="粉色光标拖尾跨过多行 TypeScript 代码，再收拢到新的落点。">
+</picture>
+
+[观看 6 秒演示（MP4）](docs/demo.mp4) · [浅色主题](docs/islands-light.png) · [深色主题](docs/islands-dark.png)
+
+## 先看效果
+
+下载并解压[仓库源码](https://github.com/CalebCao9420/openidea-neovide-cursor)，用浏览器打开 [preview.html](preview.html) 即可离线预览。预览页和插件使用同一套绘制代码，无需编译或启动本地服务。
+
+在代码区点选相距较远的两行，按 **Shift + ↓** 跨行跳转，或点击 **重播拖尾**。可以切换深浅背景对比辉光。这里的调整只在预览页生效。
+
+## 安装到 OpenIDEA
+
+Neovide Cursor 0.2.2 需要支持 [`caretEffects` 光标特效扩展点](https://github.com/l0ng-ai/openidea/pull/11752) 的 OpenIDEA 桌面版。[plugin.toml](plugin.toml) 中的 `^1.25` 指**插件接口版本**。[OpenIDEA 0.1.61](https://github.com/l0ng-ai/openidea/blob/v0.1.61/wit/plugin.wit#L1) 使用接口 1.24，无法加载此插件，仍可通过离线预览体验拖尾。
+
+1. 在欢迎页或受信任的项目中打开 **设置 → 插件**。
+2. 点击齿轮，选择 **从磁盘安装插件…**，选中解压后直接包含 `plugin.toml` 的文件夹。
+3. 源码目录未签名。核对来源和插件标识 `caleb.neovide-cursor` 后确认安装。打开一个文本文件，分别点击屏幕上方和下方的两行。
+
+试试在行号栏拖选多行，或在代码区框选一块矩形区域，然后点击另一个分屏。跨分屏时，拖尾从目标分屏边缘接入。中文输入法组字时保留原生光标。确认文字后，光标移向新位置时会重新出现拖尾。
+
+## 调整手感
+
+打开 **设置 → 插件 → Neovide Cursor**，修改后点击 **应用**。设置页跟随编辑器的界面语言，支持简体中文和英文。
+
+默认预设是 **标准**。喜欢短促的拖尾可选 **轻盈**，喜欢柔和起步可选 **丝滑**。想让光标前端迅速到位、拖尾更明显，可选 **强烈**。
+
+所有预设都能调整 **拖尾颜色**（默认 `#FFC0CB`）和 **辉光强度**（0–1，默认 0.5）。辉光默认开启，可以单独关闭。
+
+选择 **自定义** 后可以调节以下四项。切换到其他预设会保留自定义值。
+
+| 参数 | 默认值 | 范围 | 作用 |
+| --- | ---: | ---: | --- |
+| 拖尾拉伸程度 | 1.6× | 1.0–2.4× | 数值越大，尾部停留越久。 |
+| 跳转动画时长 | 125 ms | 80–200 ms | 控制跨行、远距离跳转的基础时长。 |
+| 打字动画时长 | 50 ms | 40–100 ms | 控制同一行内短距离移动的基础时长。 |
+| 光标前端响应时间 | 20 ms | 8–32 ms | 数值越小，前端越快到达落点。 |
+
+想让跨行跳转更醒目、连续打字时拖尾更短，可以把跳转时长设为 **180 ms**，打字时长设为 **40 ms**，其余两项保留默认值。
+
+## 什么时候看不到拖尾
+
+- 系统开启减少动态效果后，预览页和编辑器都会停用拖尾。OpenIDEA 的 **减少动画** 设置只影响编辑器。
+- OpenIDEA 在受限模式下停用光标特效。同时启用多个光标特效时，只有第一个满足条件的特效生效。
+- 滚动或离开编辑区会清除当前拖尾。动画结束后，插件停止请求绘制帧。
+
+## 权限与检查
+
+插件无需申请额外权限。绘制页使用光标位置和尺寸、编辑区可视范围、输入状态、主题颜色及插件自身的设置。它不接收文档正文，也不发起网络请求。
+
+在源码根目录执行以下命令。第一条用 Node.js 22 运行测试，第二条用兼容版本的 `openidea-plugin` 校验插件。
+
+```sh
+node --test tests/*.test.mjs
+openidea-plugin check .
+```

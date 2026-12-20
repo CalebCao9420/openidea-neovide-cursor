@@ -1,0 +1,65 @@
+# Neovide Cursor
+
+[简体中文](README.zh-CN.md) · [Changelog](CHANGELOG.md) · [Apache-2.0](LICENSE)
+
+A full-height, elastic caret trail for [OpenIDEA](https://github.com/l0ng-ai/openidea), inspired by [Neovide](https://neovide.dev/). The trail stretches as you move between lines and contracts at the new caret position. At rest, OpenIDEA restores the native caret and its usual color.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/islands-light.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/islands-dark.png">
+  <img src="docs/demo.gif" alt="A pink caret trail stretches across several lines of TypeScript and settles at the next edit.">
+</picture>
+
+[Watch the 6-second demo (MP4)](docs/demo.mp4) · [Islands Light](docs/islands-light.png) · [Islands Dark](docs/islands-dark.png)
+
+## Try it offline
+
+Download and extract the [source repository](https://github.com/CalebCao9420/openidea-neovide-cursor), then open [preview.html](preview.html) in a browser. The preview uses the plugin’s own renderer and has Chinese controls. It needs no build or local server.
+
+Click two lines far apart, press **Shift + ↓** in the code area, or choose **重播拖尾** (Replay). Switch between light and dark backgrounds to check the glow. Changes here stay in the preview.
+
+## Install in OpenIDEA
+
+Neovide Cursor 0.2.2 requires an OpenIDEA desktop build with [`caretEffects`](https://github.com/l0ng-ai/openidea/pull/11752) and **plugin API `^1.25`** as declared in [plugin.toml](plugin.toml). [OpenIDEA 0.1.61](https://github.com/l0ng-ai/openidea/blob/v0.1.61/wit/plugin.wit#L1) uses API 1.24 and cannot load this plugin. You can still try the offline preview.
+
+1. From the welcome screen or a trusted project, open **Settings → Plugins**.
+2. Open the gear menu and choose **Install Plugin from Disk…**. Select the extracted folder containing `plugin.toml`.
+3. This source folder is unsigned. Verify the source and plugin ID (`caleb.neovide-cursor`) before confirming installation. Open a text file and click near the top, then near the bottom.
+
+Drag across line numbers or make a rectangular selection, then click another split. The trail enters at the edge of the new pane. When you type with an input method, the native caret stays visible during composition. The trail resumes if the caret moves when you commit the text.
+
+## Tune the trail
+
+Open **Settings → Plugins → Neovide Cursor** and choose **Apply** after editing. The settings page follows the IDE language and supports English and Simplified Chinese.
+
+**Standard** is the default. Choose **Light** for a short trail, **Smooth** for a softer glide, or **Intense** for a fast leading edge and a longer tail.
+
+Adjust **Trail color** (default `#FFC0CB`) and **Glow intensity** (0–1, default 0.5) with any preset. Glow is on by default. You can turn it off and keep the trail.
+
+Select **Custom** to adjust the four controls below. Switching presets preserves your custom values.
+
+| Control | Default | Range | Effect |
+| --- | ---: | ---: | --- |
+| Trail stretch | 1.6× | 1.0–2.4× | Higher values keep the tail visible longer. |
+| Jump duration | 125 ms | 80–200 ms | Sets the base timing for line changes and long jumps. |
+| Typing duration | 50 ms | 40–100 ms | Sets the base timing for short moves on the same line. |
+| Leading edge response | 20 ms | 8–32 ms | Lower values bring the front of the caret to its target sooner. |
+
+For distinct jumps and subtle typing, try **180 ms** for jumps and **40 ms** for typing. Leave stretch and response at their defaults.
+
+## When the trail is hidden
+
+- The system’s **Reduce motion** setting disables trails in both the preview and the editor. OpenIDEA’s own **Reduce motion** setting affects only the editor.
+- OpenIDEA skips effects in Restricted Mode. If several caret effects are enabled, the first matching one takes precedence.
+- Scrolling or leaving the editor clears the current trail. The animation stops requesting frames at rest.
+
+## Permissions and checks
+
+The plugin requests no additional permissions. It draws from caret positions and sizes, viewport and input state, theme colors, and its own settings. It receives no document text and makes no network requests.
+
+To check the source, run these commands from the repository root with Node.js 22 and `openidea-plugin` from a compatible OpenIDEA build.
+
+```sh
+node --test tests/*.test.mjs
+openidea-plugin check .
+```

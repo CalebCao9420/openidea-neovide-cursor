@@ -1,0 +1,17 @@
+id = "caleb.neovide-cursor"
+name = "Neovide Cursor"
+version = "0.2.2"
+description = "An elastic caret trail with adjustable motion, color and glow. The native caret returns at rest."
+authors = ["Caleb"]
+homepage = "https://github.com/CalebCao9420/openidea-neovide-cursor"
+license = "Apache-2.0"
+categories = ["tools"]
+engines.openidea = "^1.25"
+
+[contributes.settings]
+title = "Neovide Cursor"
+schema = "settings.schema.json"
+
+[[contributes.caretEffects]]
+id = "trail"
+web = "web/index.html"
