@@ -20,7 +20,9 @@
 
 ## 安装到 OpenIDEA
 
-Neovide Cursor 0.2.2 需要支持 [`caretEffects` 光标特效扩展点](https://github.com/l0ng-ai/openidea/pull/11752) 的 OpenIDEA 桌面版。[plugin.toml](plugin.toml) 中的 `^1.25` 指**插件接口版本**。[OpenIDEA 0.1.61](https://github.com/l0ng-ai/openidea/blob/v0.1.61/wit/plugin.wit#L1) 使用接口 1.24，无法加载此插件，仍可通过离线预览体验拖尾。
+请使用包含 [PR #11752 中的 `caretEffects` 光标特效扩展点](https://github.com/l0ng-ai/openidea/pull/11752) 的 OpenIDEA 桌面版。[plugin.toml](plugin.toml) 中的 `^1.26` 表示**插件接口版本须在 1.x 系列内且至少为 1.26**。
+
+[OpenIDEA 0.1.62](https://github.com/l0ng-ai/openidea/blob/v0.1.62/wit/plugin.wit) 正式版使用插件接口 1.25。该版本及更早的正式版无法加载此插件，仍可通过[离线预览](#先看效果)体验拖尾。
 
 1. 在欢迎页或受信任的项目中打开 **设置 → 插件**。
 2. 点击齿轮，选择 **从磁盘安装插件…**，选中解压后直接包含 `plugin.toml` 的文件夹。

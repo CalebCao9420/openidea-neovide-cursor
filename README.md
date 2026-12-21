@@ -20,7 +20,9 @@ Click two lines far apart, press **Shift + ↓** in the code area, or choose **�
 
 ## Install in OpenIDEA
 
-Neovide Cursor 0.2.2 requires an OpenIDEA desktop build with [`caretEffects`](https://github.com/l0ng-ai/openidea/pull/11752) and **plugin API `^1.25`** as declared in [plugin.toml](plugin.toml). [OpenIDEA 0.1.61](https://github.com/l0ng-ai/openidea/blob/v0.1.61/wit/plugin.wit#L1) uses API 1.24 and cannot load this plugin. You can still try the offline preview.
+Use an OpenIDEA desktop build that includes [`caretEffects` from PR #11752](https://github.com/l0ng-ai/openidea/pull/11752) and supports **plugin API 1.26 or later in the 1.x series** (`^1.26` in [plugin.toml](plugin.toml)).
+
+[OpenIDEA 0.1.62](https://github.com/l0ng-ai/openidea/blob/v0.1.62/wit/plugin.wit) shipped with API 1.25. That release and earlier versions cannot load the plugin, but you can still try the [offline preview](#try-it-offline).
 
 1. From the welcome screen or a trusted project, open **Settings → Plugins**.
 2. Open the gear menu and choose **Install Plugin from Disk…**. Select the extracted folder containing `plugin.toml`.

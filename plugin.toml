@@ -6,7 +6,7 @@ authors = ["Caleb"]
 homepage = "https://github.com/CalebCao9420/openidea-neovide-cursor"
 license = "Apache-2.0"
 categories = ["tools"]
-engines.openidea = "^1.25"
+engines.openidea = "^1.26"
 
 [contributes.settings]
 title = "Neovide Cursor"
