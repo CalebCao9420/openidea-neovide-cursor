@@ -2,12 +2,14 @@ import { readFileSync } from "node:fs";
 import { createContext, runInContext } from "node:vm";
 
 // Use the plugin's actual script order, with a controllable clock and a recording canvas.
-export function createFrame() {
+export function createFrame(devicePixelRatio = 2) {
   const paths = [];
   const strokes = [];
+  const clears = [];
   const ctx = {
     globalAlpha: 1,
-    clearRect() {
+    clearRect(x, y, width, height) {
+      clears.push({ x, y, width, height });
       paths.length = 0;
       strokes.length = 0;
     },
@@ -43,7 +45,7 @@ export function createFrame() {
   const sandbox = createContext({
     openidea,
     window: {
-      devicePixelRatio: 2,
+      devicePixelRatio,
       matchMedia: () => ({ matches: false, addEventListener() {} }),
       addEventListener() {},
     },
@@ -59,7 +61,7 @@ export function createFrame() {
     runInContext(read(name), sandbox, { filename: name });
   }
   return {
-    paths, strokes, ctx, canvas,
+    paths, strokes, clears, ctx, canvas,
     get pending() { return !!(raf || timer); },
     send(x, y = 0, height = 20, options = {}) {
       snapshot = {
