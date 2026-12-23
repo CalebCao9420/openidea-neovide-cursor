@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <title>Neovide Cursor</title>
+  <script>
+    // WebKit can block scrolling beneath this transparent iframe even with pointer-events: none.
+    // Register before the renderer loads. A non-passive listener restores native wheel routing.
+    if (navigator.vendor === "Apple Computer, Inc.") {
+      window.addEventListener("wheel", () => {}, { passive: false });
+    }
+  </script>
   <style>
     html, body { margin: 0; background: transparent; overflow: hidden; }
     canvas { display: block; width: 100vw; height: 100vh; pointer-events: none; }

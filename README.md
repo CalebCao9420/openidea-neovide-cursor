@@ -65,3 +65,18 @@ To check the source, run these commands from the repository root with Node.js 22
 node --test tests/*.test.mjs
 openidea-plugin check .
 ```
+
+### Optional browser test
+
+Run `node --test tests/wheel.browser.mjs` from the plugin repository root if Node can find `@playwright/test` and Playwright has matching WebKit and Chromium builds. Both tests should pass. They check vertical and horizontal scrolling under the caret overlay and verify that the editor keeps focus.
+
+To reuse an existing installation on macOS or Linux, adjust these example paths for your machine.
+
+```sh
+NODE_PATH="$PWD/../openidea/node_modules" \
+PLAYWRIGHT_BROWSERS_PATH="$PWD/../playwright-browsers" \
+node --test tests/wheel.browser.mjs
+```
+
+- If Node reports `Cannot find module '@playwright/test'`, set `NODE_PATH` to the `node_modules` directory containing `@playwright/test`. The example uses a sibling OpenIDEA checkout.
+- If Playwright cannot find a browser executable, set `PLAYWRIGHT_BROWSERS_PATH` to the cache directory containing the browser build folders. Omit this line when using the default cache.

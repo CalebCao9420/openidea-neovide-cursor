@@ -65,3 +65,18 @@
 node --test tests/*.test.mjs
 openidea-plugin check .
 ```
+
+### 浏览器测试（可选）
+
+如果 Node 能找到 `@playwright/test`，且 Playwright 已有配套的 WebKit 和 Chromium，在插件仓库根目录运行 `node --test tests/wheel.browser.mjs`。预期两项测试均通过，确认光标特效覆盖编辑器时仍可纵向、横向滚动，且编辑器保持焦点。
+
+在 macOS 或 Linux 上复用已有安装时，请将以下示例路径换成本机的实际路径。
+
+```sh
+NODE_PATH="$PWD/../openidea/node_modules" \
+PLAYWRIGHT_BROWSERS_PATH="$PWD/../playwright-browsers" \
+node --test tests/wheel.browser.mjs
+```
+
+- 如果 Node 报 `Cannot find module '@playwright/test'`，将 `NODE_PATH` 指向包含 `@playwright/test` 的 `node_modules` 目录。示例使用同级 OpenIDEA 仓库的依赖。
+- 如果 Playwright 找不到浏览器可执行文件，将 `PLAYWRIGHT_BROWSERS_PATH` 指向存放各浏览器版本子目录的缓存目录。使用默认缓存时可省略这一行。
