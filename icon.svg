@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 1080 1080">
+  <defs>
+    <linearGradient id="nc-spectrum" gradientUnits="userSpaceOnUse" x1="117" y1="336" x2="973" y2="757">
+      <stop offset="0" stop-color="#308AFF"/>
+      <stop offset=".19" stop-color="#4059F8"/>
+      <stop offset=".38" stop-color="#6240EF"/>
+      <stop offset=".56" stop-color="#943CF0"/>
+      <stop offset=".75" stop-color="#C839DA"/>
+      <stop offset=".93" stop-color="#F535AB"/>
+      <stop offset="1" stop-color="#FC4097"/>
+    </linearGradient>
+  </defs>
+  <path id="nc-ribbon" fill="url(#nc-spectrum)" d="
+    M311 374
+    C268 335 228 307 191 307
+    C112 307 62 418 62 551
+    C62 742 152 960 248 960
+    C338 960 377 801 410 691
+    C444.5 576 477 493 544 420
+    C607 351.36 675 319 735 319
+    C831 319 872 456 872 590
+    C872 703 844 784 789 784
+    C757 784 729 755 694 718
+    C749 858 797 960 868 960
+    C955 960 1018 791 1018 613
+    C1018 404 901 112 756 112
+    C636 112 522 277 465 422
+    C408 567 390 760 313 760
+    C249 760 165 602 165 496
+    C165 380 224 333 311 374Z"/>
+  <g id="nc-trail">
+    <circle cx="351" cy="400" r="19" fill="#3384FF"/>
+    <circle cx="404" cy="441" r="22" fill="#515AFA"/>
+    <circle cx="531" cy="551" r="25" fill="#9141F6"/>
+    <circle cx="587" cy="604" r="28" fill="#BD3CDF"/>
+    <circle cx="644" cy="663" r="32" fill="#F334AD"/>
+  </g>
+</svg>
