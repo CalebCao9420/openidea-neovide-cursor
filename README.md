@@ -12,6 +12,10 @@ A full-height, elastic caret trail for [OpenIDEA](https://github.com/l0ng-ai/ope
 
 [Watch the 6-second demo (MP4)](docs/demo.mp4) · [Islands Light](docs/islands-light.png) · [Islands Dark](docs/islands-dark.png)
 
+## Credits
+
+Thank you to [Kaylee Simmons (@Kethku)](https://github.com/Kethku), creator of [Neovide](https://github.com/neovide/neovide), and to all its contributors. Even when the cursor jumps dozens of lines, [Neovide’s animated trail](https://neovide.dev/features.html#animated-cursor) makes it easy to see where it lands. That detail inspired us to build this plugin for OpenIDEA.
+
 ## Try it offline
 
 Download and extract the [source repository](https://github.com/CalebCao9420/openidea-neovide-cursor), then open [preview.html](preview.html) in a browser. The preview uses the plugin’s own renderer and has Chinese controls. It needs no build or local server.
