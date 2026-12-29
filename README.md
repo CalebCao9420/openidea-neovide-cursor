@@ -16,6 +16,10 @@ A full-height, elastic caret trail for [OpenIDEA](https://github.com/l0ng-ai/ope
 
 Thank you to [Kaylee Simmons (@Kethku)](https://github.com/Kethku), creator of [Neovide](https://github.com/neovide/neovide), and to all its contributors. Even when the cursor jumps dozens of lines, [Neovide’s animated trail](https://neovide.dev/features.html#animated-cursor) makes it easy to see where it lands. That detail inspired us to build this plugin for OpenIDEA.
 
+We used [30d98f9b2’s VS Code script](https://github.com/30d98f9b2/Neovide-Cursor/blob/52b3b040729e8560c240ab82936887631ded371b/neovide-cursor.js) as our direct reference for how the four corners follow the caret. Its timing informed the Standard preset, and its pink trail and glow inspired the default appearance.
+
+That script grew out of [LengineerC’s VS Code implementation](https://github.com/LengineerC/vscode-neovide-cursor). In [the development notes](https://juejin.cn/post/7578917474659352627), LengineerC credits Neovide for the animation and [qwreey’s earlier work](https://github.com/qwreey/dotfiles/tree/master/vscode/trailCursorEffect) for detecting the cursor in VS Code. See [third-party notices](NOTICE.md) for source links and license terms.
+
 ## Try it offline
 
 Download and extract the [source repository](https://github.com/CalebCao9420/openidea-neovide-cursor), then open [preview.html](preview.html) in a browser. The preview uses the plugin’s own renderer and has Chinese controls. It needs no build or local server.

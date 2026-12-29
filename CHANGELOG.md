@@ -1,5 +1,12 @@
 # Neovide Cursor 更新记录
 
+## 2026-12-29
+
+| 任务 | 修改类型 | 操作人 |
+| --- | --- | --- |
+| 新增 NOTICE.md，收录 Neovide、30d98f9b2、LengineerC 和 qwreey 的项目来源、版权声明及 MIT 许可条款 | Add | Caleb |
+| 在中英文 README 和光标运动代码注释中标明直接参考的 VS Code 脚本及其上游来源 | Change | Caleb |
+
 ## 2026-12-28
 
 | 任务 | 修改类型 | 操作人 |

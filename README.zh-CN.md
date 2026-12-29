@@ -16,6 +16,10 @@
 
 感谢 [Neovide](https://github.com/neovide/neovide) 的发起人 [Kaylee Simmons（@Kethku）](https://github.com/Kethku) 和所有贡献者。在 Neovide 里，即使光标一次跳过几十行，视线也能沿着[光标拖尾](https://neovide.dev/features.html#animated-cursor)找到落点。正是这个细节启发我们为 OpenIDEA 做了这款插件。
 
+我们直接参考了 [30d98f9b2 的 VS Code 脚本](https://github.com/30d98f9b2/Neovide-Cursor/blob/52b3b040729e8560c240ab82936887631ded371b/neovide-cursor.js)，让光标的四个角以不同速度跟随移动。标准预设参考了它的基础时长，默认的粉色拖尾和辉光也来自这份脚本。
+
+这份脚本源自 [LengineerC 的 VS Code 实现](https://github.com/LengineerC/vscode-neovide-cursor)。LengineerC 在[开发记录](https://juejin.cn/post/7578917474659352627)中提到，动画参考了 Neovide，光标检测则参考了 [qwreey 的早期实现](https://github.com/qwreey/dotfiles/tree/master/vscode/trailCursorEffect)。相关源码和许可条款见[第三方声明](NOTICE.md)。
+
 ## 先看效果
 
 下载并解压[仓库源码](https://github.com/CalebCao9420/openidea-neovide-cursor)，用浏览器打开 [preview.html](preview.html) 即可离线预览。预览页和插件使用同一套绘制代码，无需编译或启动本地服务。

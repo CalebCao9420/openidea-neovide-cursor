@@ -29,7 +29,8 @@ class CaretTrail {
     const distant = !dragging && Math.hypot(dx, dy) >= rect.height * 4;
     this.initialMs = distant ? 20 : 10;
     this.pendingJump = distant ? motion.jumpMs : null;
-    // Decide which edge leads in caret units, as in the original script.
+    // As in Corner.jump in 30d98f9b2/Neovide-Cursor, compare travel in caret
+    // widths and heights to decide which corners lead. See NOTICE.md.
     // A diagonal jump can move many caret widths but only one caret height.
     const across = dx / rect.width;
     const down = dy / rect.height;
