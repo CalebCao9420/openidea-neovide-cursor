@@ -9,15 +9,33 @@
 <body>
   <main>
     <header>
-      <h1>Neovide Cursor</h1>
-      <button id="reset">恢复默认值</button>
+      <h1><img src="icon.svg" alt="" width="32" height="32">Neovide Cursor</h1>
+      <button id="reset">重置本模式</button>
       <button id="theme">浅色</button>
-      <button id="play">重播拖尾</button>
+      <button id="play">重播动效</button>
     </header>
-    <p>点击代码区的不同位置，或用方向键移动光标。按住 Shift 可跳得更远。</p>
+    <p>点击代码区或用方向键移动光标，按住 Shift 可跳得更远。按字母键可模拟逐字输入。</p>
     <p id="reduced">系统已启用减少动态效果，预览会保留静态光标。</p>
-    <form id="controls" aria-label="拖尾设置" autocomplete="off">
-      <div class="choices">
+    <form id="controls" aria-label="动效设置" autocomplete="off">
+      <div class="mode-row">
+        <label>模式
+          <select id="mode" name="mode">
+          <option value="classic">Classic · 经典</option>
+          <option value="ribbon">Ribbon · 丝带</option>
+          <option value="focus">Focus · 聚焦</option>
+          <option value="flow">Flow · 流动</option>
+          <option value="inkbrush">Ink · 行笔</option>
+          <option value="comet">Comet · 星尘</option>
+          <option value="bounce">Bounce · 弹跳球</option>
+          <option value="guide">Guide · 行标</option>
+          <option value="knife">Knife · 飞刀</option>
+          <option value="orb">Light Orb · 光球</option>
+          <option value="sword">Sword · 飞剑</option>
+          </select>
+        </label>
+        <span id="hint" aria-live="polite"></span>
+      </div>
+      <div class="choices" id="classic">
         <label>动效预设
           <select id="preset" name="preset">
             <option value="light">轻盈</option>
@@ -52,6 +70,7 @@
           <output>20 ms</output>
         </label>
       </div>
+      <div id="tuning" hidden></div>
     </form>
     <section>
       <div id="stage" tabindex="0" aria-label="光标预览区域">
@@ -73,6 +92,20 @@
   <script src="web/settings.js"></script>
   <script src="web/trail.js"></script>
   <script src="web/painter.js"></script>
+  <script src="web/effects/geometry.js"></script>
+  <script src="web/effects/ribbon.js"></script>
+  <script src="web/effects/focus.js"></script>
+  <script src="web/effects/flow.js"></script>
+  <script src="web/effects/inkbrush.js"></script>
+  <script src="web/effects/comet.js"></script>
+  <script src="web/effects/guide.js"></script>
+  <script src="web/effects/bounce.js"></script>
+  <script src="web/effects/knife.js"></script>
+  <script src="web/effects/orb.js"></script>
+  <script src="web/effects/sword.js"></script>
+  <script src="web/runtime/settings.js"></script>
+  <script src="web/runtime/effect-track.js"></script>
+  <script src="web/runtime/effect-painter.js"></script>
   <script src="preview-controls.js"></script>
   <script src="preview.js"></script>
   <script src="web/neovide-cursor.js"></script>

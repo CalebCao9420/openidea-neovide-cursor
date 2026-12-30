@@ -60,7 +60,13 @@
   });
   stage.addEventListener("keydown", event => {
     const delta = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
-    if (!delta) { return; }
+    if (!delta) {
+      if (event.isComposing || event.metaKey || event.ctrlKey || event.altKey || !/^[a-z0-9]$/i.test(event.key)) { return; }
+      clearTimeout(timer);
+      const atEnd = column >= Math.floor((stage.clientWidth - 4) / cell().x) - 5;
+      move(atEnd ? 0 : column + 1, atEnd ? (row + 1) % cells.length : row);
+      return;
+    }
     event.preventDefault();
     clearTimeout(timer);
     move(column + delta[0] * (event.shiftKey ? 12 : 1), row + delta[1] * (event.shiftKey ? 4 : 1));

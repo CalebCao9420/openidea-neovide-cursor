@@ -16,15 +16,8 @@ class TrailPainter {
     this.dirty = null;
   }
 
-  draw(trails, viewport, now, options) {
-    this.clear();
+  prepare(viewport) {
     const ctx = this.ctx;
-    if (!ctx || ctx.isContextLost?.()) { return false; }
-    const poses = trails.map(trail => ({ rect: trail.rect, corners: trail.sample(now) }));
-    if (!poses.some(({ corners }) => corners.some(({ dx, dy }) => Math.hypot(dx, dy) > 0.25))) {
-      return false;
-    }
-
     const { width, height, ratio } = viewport;
     const scale = Math.min(ratio, 2, Math.sqrt(8_000_000 / (width * height)));
     const w = Math.ceil(width * scale);
@@ -34,6 +27,19 @@ class TrailPainter {
     const sx = w / width;
     const sy = h / height;
     ctx.setTransform(sx, 0, 0, sy, 0, 0);
+    return { w, h, sx, sy, scale };
+  }
+
+  draw(trails, viewport, now, options) {
+    this.clear();
+    const ctx = this.ctx;
+    if (!ctx || ctx.isContextLost?.()) { return false; }
+    const poses = trails.map(trail => ({ rect: trail.rect, corners: trail.sample(now) }));
+    if (!poses.some(({ corners }) => corners.some(({ dx, dy }) => Math.hypot(dx, dy) > 0.25))) {
+      return false;
+    }
+
+    const { w, h, sx, sy, scale } = this.prepare(viewport);
     const glow = poses.length > 32 ? 0 : options.glow;
     const rimWidth = 0.04 + 0.2 * glow;
     const rimBlur = 0.12 + 0.24 * glow;

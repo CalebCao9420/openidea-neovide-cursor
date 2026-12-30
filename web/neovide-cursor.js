@@ -29,7 +29,10 @@
   }
 
   function animate(now) {
-    if (!painter.draw(trails, viewport, now, options)) {
+    const painted = options.mode === "classic"
+      ? painter.draw(trails, viewport, now, options)
+      : paintEffects(painter, trails, viewport, now, options);
+    if (!painted) {
       cancelTick();
       return false;
     }
@@ -56,7 +59,21 @@
   // #region Editor snapshots
   function readSettings() {
     applied = openidea.caret.settings;
-    options = trailSettings(applied, openidea.theme);
+    const next = effectSettings(applied, openidea.theme);
+    const switched = options && options.mode !== next.mode;
+    const retuned = options && next.settings && Object.keys(next.settings).some(key =>
+      next.settings[key] !== options.settings?.[key]);
+    options = next;
+    if (switched || retuned) {
+      // Applying a mode must not replay a movement or mix two sets of timing values.
+      cancelTick();
+      painter.clear();
+      trails = trails.map(trail => newTrack(trail.rect));
+    }
+  }
+
+  function newTrack(rect) {
+    return options.mode === "classic" ? new CaretTrail(rect) : new EffectTrack(rect);
   }
 
   function render(snapshot) {
@@ -65,7 +82,7 @@
     const fresh = latest !== snapshot;
     latest = snapshot;
     const { width, height, scrollLeft, scrollTop, focused, composing, dragging, carets } = snapshot;
-    const reduced = reducedMotion.matches || openidea.theme?.vars["--openidea-reduce-motion"] === "1";
+    const reduced = reducedMotion.matches || openidea.theme?.vars?.["--openidea-reduce-motion"] === "1";
     if (reduced || !focused || !width || !height) { return reset(); }
 
     const ratio = window.devicePixelRatio || 1;
@@ -88,7 +105,7 @@
       if (null !== frame) {
         cancelTick();
         painter.clear();
-        trails = trails.map(trail => new CaretTrail(trail.rect));
+        trails = trails.map(trail => newTrack(trail.rect));
       }
       return false;
     }
@@ -100,15 +117,22 @@
       // The primary head follows the pointer as a rectangle grows, shrinks
       // or reverses. Never animate a new row from an unrelated old row.
       const primary = dragging && trails.find(trail => trail.rect.primary);
-      trails = carets.map(rect => rect.primary && primary ? primary : new CaretTrail(rect));
+      trails = carets.map(rect => rect.primary && primary ? primary : newTrack(rect));
     }
     const now = performance.now();
     carets.forEach((rect, i) => {
       // A theme refresh or the final acknowledgement replays the same snapshot.
-      if (fresh && rect.primary && Number.isFinite(rect.fromX) && Number.isFinite(rect.fromY)) {
-        trails[i] = new CaretTrail({ ...rect, x: rect.fromX, y: rect.fromY });
+      const hasOrigin = fresh && rect.primary && Number.isFinite(rect.fromX) && Number.isFinite(rect.fromY);
+      if (hasOrigin) { trails[i] = newTrack({ ...rect, x: rect.fromX, y: rect.fromY }); }
+      if (options.mode === "classic") {
+        trails[i].move(rect, now, dragging, options.motion);
+      } else if (carets.length > 16 && !rect.primary) {
+        // Large rectangular selections keep every caret visible. Animate only the head.
+        trails[i].rect = rect;
+        trails[i].env = null;
+      } else {
+        trails[i].move(rect, now, dragging, options, viewport, hasOrigin);
       }
-      trails[i].move(rect, now, dragging, options.motion);
     });
     return animate(now);
   }

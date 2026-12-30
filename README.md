@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Changelog](CHANGELOG.md) · [Apache-2.0](LICENSE)
 
-A full-height, elastic caret trail for [OpenIDEA](https://github.com/l0ng-ai/openidea), inspired by [Neovide](https://neovide.dev/). The trail stretches as you move between lines and contracts at the new caret position. At rest, OpenIDEA restores the native caret and its usual color.
+Choose from 11 caret effects for [OpenIDEA](https://github.com/l0ng-ai/openidea). The default **Classic** trail, inspired by [Neovide](https://neovide.dev/), stretches the full height of the caret across a jump and contracts at the destination. OpenIDEA restores the native blinking caret at rest.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/islands-light.png">
@@ -24,7 +24,7 @@ That script grew out of [LengineerC’s VS Code implementation](https://github.c
 
 Download and extract the [source repository](https://github.com/CalebCao9420/openidea-neovide-cursor), then open [preview.html](preview.html) in a browser. The preview uses the plugin’s own renderer and has Chinese controls. It needs no build or local server.
 
-Click two lines far apart, press **Shift + ↓** in the code area, or choose **重播拖尾** (Replay). Switch between light and dark backgrounds to check the glow. Changes here stay in the preview.
+Choose an effect from **模式** (Mode). Click in the code area, press **Shift + ↓** to jump between lines, or type letters to simulate consecutive keystrokes. Use **重播动效** to replay a fixed sequence. **重置本模式** resets only the selected mode. Preview changes stay in the browser.
 
 ## Install in OpenIDEA
 
@@ -36,11 +36,31 @@ Use an OpenIDEA desktop build that includes [`caretEffects` from PR #11752](http
 2. Open the gear menu and choose **Install Plugin from Disk…**. Select the extracted folder containing `plugin.toml`.
 3. This source folder is unsigned. Verify the source and plugin ID (`caleb.neovide-cursor`) before confirming installation. Open a text file and click near the top, then near the bottom.
 
-Drag across line numbers or make a rectangular selection, then click another split. The trail enters at the edge of the new pane. When you type with an input method, the native caret stays visible during composition. The trail resumes if the caret moves when you commit the text.
+Drag across line numbers or make a rectangular selection, then click another split. The Classic trail enters at the edge of the new pane. When you type with an input method, the native caret stays visible during composition. Effects resume if the caret moves when you commit the text.
 
-## Tune the trail
+## Choose a mode
 
 Open **Settings → Plugins → Neovide Cursor** and choose **Apply** after editing. The settings page follows the IDE language and supports English and Simplified Chinese.
+
+Select **Caret effect → Mode**. Existing installations default to Classic and keep their saved settings. Each mode remembers its own controls.
+
+| Mode | Behavior and controls |
+| --- | --- |
+| Classic | The original elastic trail with the presets, color and glow controls below. |
+| Ribbon | A ribbon twists on long jumps and narrows to a stroke on short moves. |
+| Focus | A ring closes in on the destination for jumps of at least four line heights. |
+| Flow | The line carries momentum through turns. Choose Original, Soft arc, Silk or Mist under **Flow settings → Line style**. The last three styles have adjustable corner softness. |
+| Ink | The brush stroke varies with distance and tapers to fine lines. |
+| Comet | A golden star follows an arc and leaves fading specks of light. |
+| Bounce | A ball rebounds on landing. Mid-flight turns start from its current position. |
+| Guide | Jumps on the same line refresh its marker. Markers on different lines fade independently over 370 ms. |
+| Knife | Throw 1–8 knives, one by default. Multiple knives arrive in random waves. Earlier throws fade as you type. Adjust speed, radius and acceleration. |
+| Light Orb | By default the orb charges at the previous caret for 80 ms and flies to the new one. Lightning spreads out and fades over 200 ms. Adjust direction, size, speed and timing. |
+| Sword | Choose Unsheathe, Side sweep or Burst under **Sword settings → Summon style**. The sword hovers for 100 ms by default, then turns and dives. Fade time defaults to 240 ms and tops out at 400 ms. |
+
+OpenIDEA plugin API 1.26 reports caret positions without identifying clicks or keystrokes. Clicking the same position again may send no update, so Guide cannot refresh that marker. Guide treats very short horizontal moves as typing to avoid flashing on every character.
+
+### Tune the Classic trail
 
 **Standard** is the default. Choose **Light** for a short trail, **Smooth** for a softer glide, or **Intense** for a fast leading edge and a longer tail.
 
@@ -57,11 +77,13 @@ Select **Custom** to adjust the four controls below. Switching presets preserves
 
 For distinct jumps and subtle typing, try **180 ms** for jumps and **40 ms** for typing. Leave stretch and response at their defaults.
 
-## When the trail is hidden
+## When effects pause
 
-- The system’s **Reduce motion** setting disables trails in both the preview and the editor. OpenIDEA’s own **Reduce motion** setting affects only the editor.
+- The system’s **Reduce motion** setting disables effects in both the preview and the editor. OpenIDEA’s own **Reduce motion** setting affects only the editor.
 - OpenIDEA skips effects in Restricted Mode. If several caret effects are enabled, the first matching one takes precedence.
-- Scrolling or leaving the editor clears the current trail. The animation stops requesting frames at rest.
+- Scrolling or leaving the editor clears the current effect. The animation stops requesting frames at rest.
+- With more than 16 visible carets, the new modes animate only the primary caret and keep the others visible. Classic retains its existing behavior.
+- Swords try to avoid earlier flights from the same caret. In a crowded pane a launch can wait up to 240 ms. If no route fits, the plugin skips that launch.
 
 ## Permissions and checks
 
@@ -74,16 +96,16 @@ node --test tests/*.test.mjs
 openidea-plugin check .
 ```
 
-### Optional browser test
+### Optional browser tests
 
-Run `node --test tests/wheel.browser.mjs` from the plugin repository root if Node can find `@playwright/test` and Playwright has matching WebKit and Chromium builds. Both tests should pass. They check vertical and horizontal scrolling under the caret overlay and verify that the editor keeps focus.
+Run `node --test tests/*.browser.mjs` from the plugin repository root if Node can find `@playwright/test` and Playwright has matching WebKit and Chromium builds. Two tests per browser check all 11 modes, native caret restoration, per-mode resets, vertical and horizontal scrolling, and editor focus.
 
 To reuse an existing installation on macOS or Linux, adjust these example paths for your machine.
 
 ```sh
 NODE_PATH="$PWD/../openidea/node_modules" \
 PLAYWRIGHT_BROWSERS_PATH="$PWD/../playwright-browsers" \
-node --test tests/wheel.browser.mjs
+node --test tests/*.browser.mjs
 ```
 
 - If Node reports `Cannot find module '@playwright/test'`, set `NODE_PATH` to the `node_modules` directory containing `@playwright/test`. The example uses a sibling OpenIDEA checkout.

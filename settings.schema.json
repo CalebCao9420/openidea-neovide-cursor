@@ -1,5 +1,27 @@
 {
   "properties": {
+    "mode": {
+      "group": "Caret effect",
+      "type": "string",
+      "title": "Mode",
+      "description": "Choose a mode to see its controls. Each mode keeps its settings.",
+      "presentation": "select",
+      "enum": ["classic", "ribbon", "focus", "flow", "inkbrush", "comet", "bounce", "guide", "knife", "orb", "sword"],
+      "enumOptions": [
+        { "value": "classic", "label": "Classic" },
+        { "value": "ribbon", "label": "Ribbon" },
+        { "value": "focus", "label": "Focus" },
+        { "value": "flow", "label": "Flow" },
+        { "value": "inkbrush", "label": "Ink" },
+        { "value": "comet", "label": "Comet" },
+        { "value": "bounce", "label": "Bounce" },
+        { "value": "guide", "label": "Guide" },
+        { "value": "knife", "label": "Knife" },
+        { "value": "orb", "label": "Light Orb" },
+        { "value": "sword", "label": "Sword" }
+      ],
+      "default": "classic"
+    },
     "preset": {
       "group": "Motion",
       "type": "string",
@@ -14,7 +36,8 @@
         { "value": "intense", "label": "Intense", "description": "A fast leading edge with a long, distinct trail." },
         { "value": "custom", "label": "Custom", "description": "Use your own stretch and timing values." }
       ],
-      "default": "standard"
+      "default": "standard",
+      "when": { "key": "mode", "equals": "classic" }
     },
     "stretch": {
       "group": "Motion",
@@ -58,13 +81,15 @@
       "presentation": "color",
       "title": "Trail color",
       "description": "Color of the moving caret and its glow. The native caret keeps its original color.",
-      "default": "#FFC0CB"
+      "default": "#FFC0CB",
+      "when": { "key": "mode", "equals": "classic" }
     },
     "glowEnabled": {
       "group": "Appearance",
       "type": "boolean",
       "title": "Enable glow",
-      "default": true
+      "default": true,
+      "when": { "key": "mode", "equals": "classic" }
     },
     "glow": {
       "group": "Appearance",
@@ -73,6 +98,191 @@
       "presentation": "slider",
       "minimum": 0, "maximum": 1, "step": 0.05, "default": 0.5,
       "when": { "key": "glowEnabled", "equals": true }
+    },
+    "flowStyle": {
+      "group": "Flow settings",
+      "type": "string",
+      "title": "Line style",
+      "presentation": "select",
+      "enum": ["original", "softflow", "silk", "mist"],
+      "enumOptions": [
+        { "value": "original", "label": "Original" },
+        { "value": "softflow", "label": "Soft arc" },
+        { "value": "silk", "label": "Silk" },
+        { "value": "mist", "label": "Mist" }
+      ],
+      "default": "original",
+      "when": { "key": "mode", "equals": "flow" }
+    },
+    "flowSoftness": {
+      "group": "Flow settings",
+      "type": "integer",
+      "title": "Corner softness (%)",
+      "presentation": "slider",
+      "minimum": 0, "maximum": 100, "step": 1, "default": 70,
+      "when": {
+        "key": "flowStyle",
+        "in": [
+          "softflow",
+          "silk",
+          "mist"
+        ]
+      }
+    },
+    "knifeCount": {
+      "group": "Knife settings",
+      "type": "integer",
+      "title": "Knives per throw",
+      "presentation": "slider",
+      "minimum": 1, "maximum": 8, "step": 1, "default": 1,
+      "when": { "key": "mode", "equals": "knife" }
+    },
+    "knifeSpeed": {
+      "group": "Knife settings",
+      "type": "number",
+      "title": "Throw speed (×)",
+      "presentation": "slider",
+      "minimum": 0.5, "maximum": 2, "step": 0.1, "default": 1,
+      "when": { "key": "mode", "equals": "knife" }
+    },
+    "knifeRadius": {
+      "group": "Knife settings",
+      "type": "integer",
+      "title": "Throw radius (px)",
+      "presentation": "slider",
+      "minimum": 24, "maximum": 240, "step": 4, "default": 152,
+      "when": { "key": "mode", "equals": "knife" }
+    },
+    "knifeCurve": {
+      "group": "Knife settings",
+      "type": "integer",
+      "title": "Throw acceleration (%)",
+      "presentation": "slider",
+      "minimum": 1, "maximum": 100, "step": 1, "default": 99,
+      "when": { "key": "mode", "equals": "knife" }
+    },
+    "orbAim": {
+      "group": "Light Orb settings",
+      "type": "string",
+      "title": "Flight direction",
+      "presentation": "select",
+      "enum": ["end", "start"],
+      "enumOptions": [
+        { "value": "end", "label": "To the new caret" },
+        { "value": "start", "label": "To the previous caret" }
+      ],
+      "default": "end",
+      "when": { "key": "mode", "equals": "orb" }
+    },
+    "orbSize": {
+      "group": "Light Orb settings",
+      "type": "integer",
+      "title": "Orb diameter (px)",
+      "presentation": "slider",
+      "minimum": 16, "maximum": 52, "step": 2, "default": 38,
+      "when": { "key": "mode", "equals": "orb" }
+    },
+    "orbSpeed": {
+      "group": "Light Orb settings",
+      "type": "number",
+      "title": "Orb speed (×)",
+      "presentation": "slider",
+      "minimum": 0.75, "maximum": 2, "step": 0.05, "default": 1,
+      "when": { "key": "mode", "equals": "orb" }
+    },
+    "orbStart": {
+      "group": "Light Orb settings",
+      "type": "integer",
+      "title": "Charge time (ms)",
+      "presentation": "slider",
+      "minimum": 20, "maximum": 200, "step": 10, "default": 80,
+      "when": { "key": "mode", "equals": "orb" }
+    },
+    "orbFade": {
+      "group": "Light Orb settings",
+      "type": "integer",
+      "title": "Orb fade (ms)",
+      "presentation": "slider",
+      "minimum": 50, "maximum": 1000, "step": 10, "default": 200,
+      "when": { "key": "mode", "equals": "orb" }
+    },
+    "swordLaunch": {
+      "group": "Sword settings",
+      "type": "string",
+      "title": "Summon style",
+      "presentation": "select",
+      "enum": ["draw", "sweep", "burst"],
+      "enumOptions": [
+        { "value": "draw", "label": "Unsheathe" },
+        { "value": "sweep", "label": "Side sweep" },
+        { "value": "burst", "label": "Burst" }
+      ],
+      "default": "draw",
+      "when": { "key": "mode", "equals": "sword" }
+    },
+    "swordSize": {
+      "group": "Sword settings",
+      "type": "integer",
+      "title": "Sword length (px)",
+      "presentation": "slider",
+      "minimum": 14, "maximum": 44, "step": 2, "default": 28,
+      "when": { "key": "mode", "equals": "sword" }
+    },
+    "swordRadius": {
+      "group": "Sword settings",
+      "type": "integer",
+      "title": "Summon radius (px)",
+      "presentation": "slider",
+      "minimum": 36, "maximum": 240, "step": 4, "default": 152,
+      "when": { "key": "mode", "equals": "sword" }
+    },
+    "swordCruise": {
+      "group": "Sword settings",
+      "type": "number",
+      "title": "Approach speed (×)",
+      "presentation": "slider",
+      "minimum": 0.5, "maximum": 2, "step": 0.05, "default": 1,
+      "when": { "key": "mode", "equals": "sword" }
+    },
+    "swordCurve": {
+      "group": "Sword settings",
+      "type": "integer",
+      "title": "Flight arc (%)",
+      "presentation": "slider",
+      "minimum": 0, "maximum": 100, "step": 1, "default": 62,
+      "when": { "key": "mode", "equals": "sword" }
+    },
+    "swordHover": {
+      "group": "Sword settings",
+      "type": "integer",
+      "title": "Hover time (ms)",
+      "presentation": "slider",
+      "minimum": 0, "maximum": 1000, "step": 10, "default": 100,
+      "when": { "key": "mode", "equals": "sword" }
+    },
+    "swordSpeed": {
+      "group": "Sword settings",
+      "type": "number",
+      "title": "Dive speed (×)",
+      "presentation": "slider",
+      "minimum": 0.5, "maximum": 2, "step": 0.05, "default": 1,
+      "when": { "key": "mode", "equals": "sword" }
+    },
+    "swordPower": {
+      "group": "Sword settings",
+      "type": "integer",
+      "title": "Dive acceleration (%)",
+      "presentation": "slider",
+      "minimum": 1, "maximum": 100, "step": 1, "default": 99,
+      "when": { "key": "mode", "equals": "sword" }
+    },
+    "swordFade": {
+      "group": "Sword settings",
+      "type": "integer",
+      "title": "Sword fade (ms)",
+      "presentation": "slider",
+      "minimum": 50, "maximum": 400, "step": 10, "default": 240,
+      "when": { "key": "mode", "equals": "sword" }
     }
   }
 }

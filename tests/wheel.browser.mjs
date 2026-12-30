@@ -8,18 +8,21 @@ const read = name => readFileSync(new URL("../web/" + name, import.meta.url), "u
 const bridge = `<script>
   window.openidea = {
     onThemeChange() {},
-    caret: { render() { document.body.dataset.ready = "true"; } }
+    caret: {
+      settings: { mode: "sword", swordHover: 1000 },
+      render(fn) { this.paint = fn; document.body.dataset.ready = "true"; },
+    },
   };
 </script>`;
 const effect = read("index.html")
   .replace("<head>", "<head>" + bridge)
-  .replace(/<script src="([\w.-]+\.js)"><\/script>/g, (_, file) => "<script>" + read(file) + "</script>");
+  .replace(/<script src="([\w.\/-]+\.js)"><\/script>/g, (_, file) => "<script>" + read(file) + "</script>");
 
 for (const engine of [webkit, chromium]) {
   test(engine.name() + " scrolls the editor beneath the sandboxed caret surface", async t => {
     const browser = await engine.launch();
     t.after(() => browser.close());
-    const page = await browser.newPage();
+    const page = await browser.newPage({ reducedMotion: "no-preference" });
     await page.route("**/*", route => route.abort());
     // The effect covers the viewport as a sibling of the scroller, even at rest.
     await page.setContent(`
@@ -48,6 +51,16 @@ for (const engine of [webkit, chromium]) {
     await wheel(0, 180);
     await expect.poll(() => editor.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
     await frame.evaluate(el => { el.style.opacity = "1"; });
+    // Exercise a live animation, as well as the idle transparent frame above.
+    const active = await frame.contentFrame().locator("body").evaluate(() => {
+      const send = x => window.openidea.caret.paint({
+        width: 640, height: 360, scrollTop: 180, scrollLeft: 0, focused: true,
+        carets: [{ x, y: 160, width: 2, height: 22, primary: true }],
+      });
+      send(90);
+      return send(426);
+    });
+    expect(active).toBe(true);
     await wheel(160, 0);
     await expect.poll(() => editor.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
     await expect(page.locator("#code")).toBeFocused();
